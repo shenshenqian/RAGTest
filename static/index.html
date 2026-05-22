@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Local RAG</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <aside class="sidebar">
+          <div>
+            <p class="eyebrow">Local RAG</p>
+            <h1>本地知识库问答</h1>
+          </div>
+
+          <form id="uploadForm" class="upload-panel">
+            <label for="fileInput">上传文档</label>
+            <input id="fileInput" name="file" type="file" accept=".txt,.md,.csv,.json,.log" />
+            <button type="submit">建立索引</button>
+          </form>
+
+          <div class="documents-panel">
+            <div class="panel-title">文档</div>
+            <ul id="documentList"></ul>
+          </div>
+        </aside>
+
+        <section class="chat-panel">
+          <div id="answer" class="answer empty">上传文档后，在下方输入问题。</div>
+
+          <form id="askForm" class="ask-bar">
+            <input id="queryInput" type="text" placeholder="输入你的问题" autocomplete="off" />
+            <button type="submit">提问</button>
+          </form>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
